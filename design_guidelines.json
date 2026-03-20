@@ -1,0 +1,152 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "DDR Review System",
+      "persona": "The Swiss Operations Center",
+      "archetype": "Swiss & High-Contrast mixed with Performance Pro",
+      "tone": "Probing, polite, structured, authoritative",
+      "principles": [
+        "Density over decoration",
+        "Clarity over cleverness",
+        "Action over passive viewing",
+        "Data hygiene is god"
+      ]
+    },
+    "typography": {
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      ],
+      "font_family": {
+        "heading": "\"Chivo\", sans-serif",
+        "body": "\"IBM Plex Sans\", sans-serif",
+        "mono": "\"JetBrains Mono\", monospace"
+      },
+      "usage": {
+        "h1": "text-4xl font-black tracking-tight text-slate-900 uppercase",
+        "h2": "text-2xl font-bold tracking-tight text-slate-900",
+        "h3": "text-lg font-bold text-slate-800",
+        "body": "text-base font-normal text-slate-600 leading-relaxed",
+        "label": "text-xs font-bold uppercase tracking-wider text-slate-500",
+        "data": "font-mono text-sm text-slate-700"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": {
+          "default": "#F8FAFC",
+          "card": "#FFFFFF",
+          "sidebar": "#0F172A"
+        },
+        "foreground": {
+          "default": "#0F172A",
+          "muted": "#64748B",
+          "inverse": "#FFFFFF"
+        },
+        "primary": {
+          "default": "#0F172A",
+          "hover": "#1E293B",
+          "active": "#020617"
+        },
+        "accent": {
+          "default": "#2563EB",
+          "light": "#EFF6FF",
+          "dark": "#1D4ED8"
+        },
+        "status": {
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "error": "#EF4444",
+          "info": "#3B82F6"
+        }
+      },
+      "charts": [
+        "#2563EB",
+        "#10B981",
+        "#F59E0B",
+        "#8B5CF6",
+        "#EC4899"
+      ]
+    },
+    "layout": {
+      "spacing": "Generous (2x standard). Use p-8 for containers, gap-6 for grids.",
+      "grid_strategy": "Bento Grid Mode B (High Density)",
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "radius": {
+        "default": "rounded-sm",
+        "card": "rounded-sm",
+        "button": "rounded-none"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-slate-900 text-white hover:bg-slate-800 rounded-none px-6 py-2.5 font-medium transition-all active:scale-95 shadow-sm",
+        "secondary": "bg-white text-slate-900 border border-slate-200 hover:bg-slate-50 rounded-none px-6 py-2.5 font-medium transition-all active:scale-95",
+        "destructive": "bg-red-600 text-white hover:bg-red-700 rounded-none px-6 py-2.5 font-medium transition-all"
+      },
+      "cards": {
+        "default": "bg-white border border-slate-200 shadow-sm p-6 rounded-sm relative overflow-hidden group",
+        "hover_effect": "hover:border-slate-300 transition-colors duration-200"
+      },
+      "inputs": {
+        "default": "bg-white border border-slate-200 rounded-sm px-3 py-2 text-sm focus:ring-2 focus:ring-slate-900 focus:border-transparent transition-all",
+        "error": "border-red-500 focus:ring-red-200"
+      },
+      "badges": {
+        "default": "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800",
+        "success": "bg-emerald-100 text-emerald-800",
+        "warning": "bg-amber-100 text-amber-800",
+        "error": "bg-red-100 text-red-800"
+      }
+    },
+    "visual_enhancers": {
+      "glassmorphism": "backdrop-blur-md bg-white/70 border-b border-white/20",
+      "shadows": {
+        "sm": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "md": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "glow": "0 0 15px rgba(37, 99, 235, 0.15)"
+      }
+    },
+    "motion": {
+      "duration": "duration-200",
+      "ease": "ease-out",
+      "hover_lift": "hover:-translate-y-0.5 transition-transform",
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 10 },
+        "animate": { "opacity": 1, "y": 0 },
+        "exit": { "opacity": 0, "y": -10 }
+      }
+    }
+  },
+  "assets": {
+    "images": [
+      {
+        "category": "background_texture",
+        "url": "https://images.unsplash.com/photo-1770520212551-af2140a95a5d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGdlb21ldHJpYyUyMHNoYXBlcyUyMHdoaXRlJTIwYmFja2dyb3VuZCUyMG1pbmltYWxpc3R8ZW58MHx8fHwxNzcyMTQzMDI2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract light blue geometric pattern for login or empty states"
+      }
+    ],
+    "icons_library": "lucide-react"
+  },
+  "instructions_to_main_agent": [
+    "INSTALL FONTS: Add the Google Fonts import to public/index.html or the top of index.css immediately.",
+    "RESET CSS: Clean up App.css. Remove all default React rotation animations. Use it for specific app-wide layout utility classes only.",
+    "TAILWIND CONFIG: Update tailwind.config.js to extend the theme with the specific colors (slate-900 as primary, royal blue as accent) and fonts (Chivo, IBM Plex Sans, JetBrains Mono).",
+    "LAYOUT STRUCTURE: Create a 'DashboardLayout' component that includes a fixed Sidebar (collapsible) and a top Header with Week/Region selectors. The main content area should scroll independently.",
+    "DATA ENTRY: For the DDR Input, use a split view: Raw Text/Excel Upload on the left (50%), Parsed Preview on the right (50%). Use a monospace font for the raw input area.",
+    "EMAIL GENERATOR: The email preview should look like a real email client (header with To/Subject, body on white paper-like background).",
+    "HISTORY VIEW: Use a dense DataTable (Shadcn Table) with sortable columns. Use badges for status.",
+    "VALIDATION VISUALS: When flags are raised (e.g., Late Freight), do not just show text. Use an icon + color code (Red/Amber) and a tooltip explaining the logic (e.g., 'EDD passed but marked On-Time').",
+    "EXCEL HANDLING: Use 'xlsx' library to parse uploads on the client side if possible, or send to backend. Show a loading state with a 'Processing AI Analysis' animation (pulsing progress bar).",
+    "THEME TOGGLE: Implement a theme toggle (Sun/Moon) in the sidebar bottom. Default to Light Mode.",
+    "NO AUTH: Since there is no auth, the root route '/' should redirect immediately to the Dashboard (or a simple 'Select Region' welcome screen).",
+    "ACCESSIBILITY: Ensure all form inputs have associated labels. Use high-contrast text for data values."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for the main background. Keep it flat and clean.",
+    "Use 'sonner' for all notifications (success/error toasts).",
+    "Every interactive element must have a 'data-testid'.",
+    "Avoid 'Inter' font. Use 'IBM Plex Sans' for body and 'Chivo' for headings.",
+    "Use 'lucide-react' for icons. Keep them consistent in size (w-4 h-4 or w-5 h-5).",
+    "Charts should be simple. No 3D effects. Use 'Recharts' with the defined color palette."
+  ]
+}

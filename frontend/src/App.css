@@ -1,0 +1,72 @@
+/* App-specific styles */
+.App {
+    min-height: 100vh;
+}
+
+/* Sidebar animation */
+.sidebar-transition {
+    transition: width 200ms ease-out;
+}
+
+/* Card hover effect */
+.card-hover {
+    transition: border-color 200ms ease-out, transform 200ms ease-out;
+}
+
+.card-hover:hover {
+    border-color: #cbd5e1;
+}
+
+/* Button press effect */
+.btn-press:active {
+    transform: scale(0.98);
+}
+
+/* Flag severity colors */
+.flag-error {
+    background-color: #fef2f2;
+    border-left: 3px solid #ef4444;
+}
+
+.flag-warning {
+    background-color: #fffbeb;
+    border-left: 3px solid #f59e0b;
+}
+
+.dark .flag-error {
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+.dark .flag-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+}
+
+/* Tab content animation */
+.tab-content-enter {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.tab-content-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+/* Textarea for DDR input */
+.ddr-input-area {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    resize: none;
+}
+
+/* Email paper effect */
+.email-paper {
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.dark .email-paper {
+    background: #1e293b;
+}
