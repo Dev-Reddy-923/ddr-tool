@@ -335,7 +335,14 @@ function App() {
         shift: getCol(row, "Shift"),
         issue_category: getCol(row, "Issue Category", "Category"),
         issue_description: getCol(row, "Issue Description", "Description", "Issue"),
-        kpi_impacted: getCol(row, "KPI Impacted", "KPI", "KPI Affected"),
+        kpi_impacted: getCol(
+          row,
+          "KPI Impacted",
+          "KPI",
+          "KPI Affected",
+          "KPI Impacted 1",
+          "KPI Impacted2"
+        ),
         impact_units: getCol(row, "Impact Units", "Units"),
         impact_value: getCol(row, "Impact Value", "Value", "Impact"),
         root_cause: getCol(row, "Root Cause", "Cause"),
@@ -686,7 +693,33 @@ function App() {
     try {
       const data = await file.arrayBuffer();
       const workbook = XLSX.read(data);
-      const sheetName = workbook.SheetNames[0];
+      
+      // Pick the sheet that best matches the Sunrise/Sunset schema.
+      const expectedHeaders = [
+        "date",
+        "station",
+        "total volume",
+        "fda (prev day %)",
+        "rdp (prev day %)",
+        "edd (prev day %)",
+        "total routes",
+      ];
+      const scoreSheet = (name) => {
+        const ws = workbook.Sheets[name];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+        const header = (rows[0] || []).map((h) => String(h).toLowerCase().trim());
+        let score = 0;
+        expectedHeaders.forEach((h) => {
+          if (header.includes(h)) score += 1;
+        });
+        // Prefer explicit sunrise-named tabs when scores tie.
+        if (name.toLowerCase().includes("sunrise")) score += 0.5;
+        return score;
+      };
+      const sheetName = workbook.SheetNames
+        .map((name) => ({ name, score: scoreSheet(name) }))
+        .sort((a, b) => b.score - a.score)[0]?.name || workbook.SheetNames[0];
+
       const worksheet = workbook.Sheets[sheetName];
       const jsonData = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
       
@@ -723,7 +756,7 @@ function App() {
       setSsStation("all");
       setSsKPI("all");
       setSsInsightsData(null);
-      toast.success(`Loaded ${newEntries.length} entries from ${file.name}`);
+      toast.success(`Loaded ${newEntries.length} entries from ${file.name} (${sheetName})`);
     } catch (err) {
       toast.error(`Failed to parse file: ${err.message}`);
     }
