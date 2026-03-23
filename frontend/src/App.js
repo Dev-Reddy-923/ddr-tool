@@ -353,6 +353,10 @@ function App() {
         status: getCol(row, "Status"),
         notes: getCol(row, "Notes", "Comments"),
       })).filter(entry => entry.station.trim() !== "" || entry.issue_description.trim() !== "");
+
+      const missingKpiCount = newEntries.filter(
+        (entry) => !String(entry.kpi_impacted || "").trim()
+      ).length;
       
       if (newEntries.length === 0) {
         toast.error("No valid entries found in Excel file");
@@ -380,6 +384,11 @@ function App() {
       setRegion(detectedReg);
       
       toast.success(`Loaded ${newEntries.length} entries for ${detectedReg} region`);
+      if (missingKpiCount > 0) {
+        toast.warning(
+          `${missingKpiCount} entries are missing KPI Impacted values. You can still analyze, but KPI insights may be incomplete.`
+        );
+      }
     } catch (err) {
       toast.error("Failed to parse Excel file: " + err.message);
       console.error(err);
